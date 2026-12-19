@@ -32,8 +32,3 @@ docker compose exec server npm run test:stage1
 - GET /api/bookings/my?status= -> мои брони
 - POST /api/bookings/:id/cancel -> владелец или админ, иначе 403
 - GET /api/bookings?date=&roomId= -> админ
-
-## Правила предметной области
-Слоты 8-19 (часовые). Окно: сегодня … +14 дней. Прошлые слоты нельзя.
-Одна активная бронь на (комната, дата, слот) - гарантирует уникальный индекс в БД.
-Отмена = статус cancelled, не DELETE. Комнаты удаляются мягко (is_active).
