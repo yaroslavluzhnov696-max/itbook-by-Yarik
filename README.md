@@ -6,7 +6,7 @@ git clone <репозиторий> && cd itbook
 cp .env.example .env
 docker compose up -d --build
 curl http://localhost:3008/api/health        # {"status":"ok"}
-docker compose exec server npm run test:stage1   # смоук-тесты зелёные, "фото" - красные (это твоё задание)
+docker compose exec server npm run test:stage1
 ```
 Открой клиент: http://localhost:5173. Compose запускает React-клиент, API и PostgreSQL. Устанавливать Node.js на хост для этого не нужно.
 
@@ -37,8 +37,3 @@ docker compose exec server npm run test:stage1   # смоук-тесты зел�
 Слоты 8-19 (часовые). Окно: сегодня … +14 дней. Прошлые слоты нельзя.
 Одна активная бронь на (комната, дата, слот) - гарантирует уникальный индекс в БД.
 Отмена = статус cancelled, не DELETE. Комнаты удаляются мягко (is_active).
-
-## Защита: покажи
-1. scripts/check.sh - все этапы зелёные
-2. Живое демо: бронь -> двойная бронь (409) -> чужая отмена (403) -> админ
-3. Ответь: почему проверки занятости в коде недостаточно без индекса в БД?
