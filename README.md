@@ -8,7 +8,7 @@ docker compose up -d --build
 curl http://localhost:3008/api/health        # {"status":"ok"}
 docker compose exec server npm run test:stage1
 ```
-Открой клиент: http://localhost:5173. Compose запускает React-клиент, API и PostgreSQL. Устанавливать Node.js на хост для этого не нужно.
+Клиент: http://localhost:5173. Compose запускает React-клиент, API и PostgreSQL.
 
 Учётки: admin@ithub.local / admin123, user@ithub.local / user123.
 
